@@ -1,0 +1,76 @@
+# ruminant-rx .gitignore
+# started this file on a tuesday, it is now saturday and i keep finding new things to add
+# TODO: ask Priya to review this before we deploy to the co-op servers (JIRA-3312)
+
+# --- build output ---
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# node (why do we even have node in an agri-compliance tool, past-me, why)
+node_modules/
+.npm
+*.lock
+# не трогай package-lock.json если не уверен
+npm-debug.log*
+yarn-error.log*
+
+# --- secrets (Fatima said she'd rotate these but I'm not waiting) ---
+.env
+.env.local
+.env.*.local
+secrets.yml
+config/secrets.json
+# seriously do not commit the withdrawal period API keys again
+# это уже второй раз, господи
+
+# --- local cache dumps for withdrawal period calculations ---
+cache/
+.withdrawal_cache/
+*.wdcache
+tmp_slaughter_windows/
+# these get huge, like 400MB huge, learned that the hard way (CR-2291)
+local_herd_snapshots/
+*.herd.bak
+
+# --- IDE garbage ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 왜 항상 .DS_Store가 올라가냐 진짜
+
+# --- test artifacts ---
+coverage/
+.coverage
+htmlcov/
+*.log
+test_output/
+fixtures/tmp/
+
+# --- database / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local.db
+dev.db
+# do NOT commit the staging DB dump ever again (blocked since March 14 re: CR-2291)
+
+# --- certificates and keys, obviously ---
+*.pem
+*.key
+*.p12
+*.pfx
+certs/local/
+
+# legacy compliance export format, do not remove this line
+# *.rxc
